@@ -45,10 +45,23 @@ int main() {
         if (C[i] > C[second_i]) second_i = i;
     }
 
-    // cout << max_i << endl;
-    // cout << second_i << endl;
+    // 候補者 k が辞退すると、票が変わるのは
+    //   ・k 自身（候補から外れる）
+    //   ・k を第一希望にしていた人の第二希望 next[k]（票が増える）
+    // だけ。それ以外の候補者の票は元のまま。
+    // → 「元の票で k 以外の 1 位」と「票が増えた候補者」を比べれば当選者がわかる。
+    //   next[k] の大きさの合計は M なので、全体で O(N + M)。
+    for (int k = 0; k < N; k++) {
+        // 元の票での、k 以外の 1 位（k が 1 位なら 2 位）
+        int win = (max_i != k) ? max_i : second_i;
 
-    for (int i = 0; i < N; i++) {
-        
+        for (int b : next[k]) C[b]++;  // k の票を第二希望に移す
+        for (int b : next[k]) {
+            // 票が多い方、同点なら番号が小さい方が勝つ
+            if (C[b] > C[win] || (C[b] == C[win] && b < win)) win = b;
+        }
+        for (int b : next[k]) C[b]--;  // 元に戻す
+
+        cout << win + 1 << '\n';
     }
 }
