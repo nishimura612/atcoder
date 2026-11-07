@@ -72,6 +72,7 @@
 | プレフィックス + Tab | スニペットを展開（[テンプレートとスニペット](templates.md#vs-code-のスニペットvscodecppcode-snippets)） |
 
 - 設定は `.vscode/` にある: `c_cpp_properties.json`（補完・エラー表示）、`settings.json`、`tasks.json`、`launch.json`、`cpp.code-snippets`。
+- ビルドでできるもの（実行ファイル、`*.dSYM`、`.pch/`、`__pycache__`）は、エクスプローラーと検索に出ないようにしている（`settings.json` の `files.exclude`）。実行ファイルは「隣に同じ名前の `.cpp` があるもの」だけを隠す。
 - エディタ右上の ▷（C/C++ 拡張機能の「C/C++ ファイルの実行」）は使わない。押すと `tasks.json` に `-std` もライブラリのパスもないビルドタスクが自動で追加され、⌘⇧B がそれに置き換わる。
 
 ## oj（online-judge-tools）

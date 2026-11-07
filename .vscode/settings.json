@@ -5,5 +5,16 @@
     "*.json": "jsonc",
     "*.jsonnet": "jsonnet",
     "*.tcc": "cpp"
+  },
+  // ビルドでできるものをエクスプローラーと検索から隠す (make clean で消えるもの)
+  "files.exclude": {
+    ".pch": true,
+    "**/*.dSYM": true,
+    "**/__pycache__": true,
+    // 実行ファイル: 隣に同じ名前の .cpp があるものだけ隠す (a.cpp → a、c_naive.cpp → c_naive)
+    "**/?": { "when": "$(basename).cpp" },
+    "**/*_naive": { "when": "$(basename).cpp" },
+    "typical90/[0-9][0-9][0-9]": { "when": "$(basename).cpp" },
+    "abs/*_[a-z]": { "when": "$(basename).cpp" }
   }
 }
