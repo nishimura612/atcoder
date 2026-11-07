@@ -23,10 +23,29 @@ const int dy[4] = {0, 1, 0, -1};
 const int dx[4] = {1, 0, -1, 0};
 
 int main() {
-    int N;
-    cin >> N;
-    vector<int> A(N);
-    rep(i, N) cin >> A[i];
+    int N, Q;
+    cin >> N >> Q;
+    stack<int> S;
+    queue<int> T;
+    rep(i, N) { S.push(N - i); }
+    vector<int> K(Q);
+    rep(i, Q) cin >> K[i];
 
-    cout << N << endl;
+    for (int i = 0; i < Q; i++) {
+        for (int j = 0; j < K[i]; j++) {
+            int s = S.top();
+            T.push(-1 * s);
+            S.pop();
+        }
+        for (int j = 0; j < K[i]; j++) {
+            int t = T.front();
+            S.push(t);
+            T.pop();
+        }
+    }
+
+    for (int i = 0; i < N; i++) {
+        cout << S.top() << endl;
+        S.pop();
+    }
 }

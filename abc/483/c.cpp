@@ -23,10 +23,32 @@ const int dy[4] = {0, 1, 0, -1};
 const int dx[4] = {1, 0, -1, 0};
 
 int main() {
-    int N;
-    cin >> N;
-    vector<int> A(N);
-    rep(i, N) cin >> A[i];
+    int N, M;
+    cin >> N >> M;
+    vector<int> A(M), B(M);
+    vector<int> C(N);
+    vector<vector<int>> next(N);
+    rep(i, M) {
+        cin >> A[i] >> B[i];
+        C[A[i] - 1]++;
+        next[A[i] - 1].push_back(B[i] - 1);
+    }
 
-    cout << N << endl;
+    int max_i = 0;
+    for (int i = 0; i < N; i++) {
+        if (C[i] > C[max_i]) max_i = i;
+    }
+
+    int second_i = (max_i == 0) ? 1 : 0;
+    for (int i = 0; i < N; i++) {
+        if (max_i == i) continue;
+        if (C[i] > C[second_i]) second_i = i;
+    }
+
+    // cout << max_i << endl;
+    // cout << second_i << endl;
+
+    for (int i = 0; i < N; i++) {
+        
+    }
 }

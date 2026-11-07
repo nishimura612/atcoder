@@ -25,8 +25,5 @@ const int dx[4] = {1, 0, -1, 0};
 int main() {
     int N;
     cin >> N;
-    vector<int> A(N);
-    rep(i, N) cin >> A[i];
-
-    cout << N << endl;
+    cout << (N + 1) / 2 << endl;
 }
