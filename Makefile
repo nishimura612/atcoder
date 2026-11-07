@@ -119,10 +119,10 @@ test: build
 	@test -d "$(TESTDIR)" || { echo "$(TESTDIR) がありません (make dl F=$(F) で取得)"; exit 1; }
 	@pass=0; fail=0; max=0; tmp=$$(mktemp); \
 	: "macOS は新しい実行ファイルの初回起動が 200 ms ほど遅いので、1 回空回ししておく"; \
-	perl tools/run.pl $(TL) "$(BIN)" "$$(ls "$(TESTDIR)"/*.in | head -1)" /dev/null > /dev/null; \
+	python3 tools/run.py $(TL) "$(BIN)" "$$(ls "$(TESTDIR)"/*.in | head -1)" /dev/null > /dev/null; \
 	for in in "$(TESTDIR)"/*.in; do \
 		out="$${in%.in}.out"; name=$$(basename "$$in" .in); \
-		set -- $$(perl tools/run.pl $$(( $(TL) + $(TLE_KILL) )) "$(BIN)" "$$in" "$$tmp"); \
+		set -- $$(python3 tools/run.py $$(( $(TL) + $(TLE_KILL) )) "$(BIN)" "$$in" "$$tmp"); \
 		ms=$$1; killed=$$2; code=$$3; \
 		if [ $$ms -gt $$max ]; then max=$$ms; fi; \
 		if [ $$killed -eq 1 ]; then v=TLE; note="($$ms ms で打ち切り)"; \
