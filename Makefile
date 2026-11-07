@@ -11,6 +11,8 @@
 #   make run   F=abc/483/a.cpp   コンパイルして標準入力で実行
 #   make debug F=abc/483/a.cpp   -g と _GLIBCXX_DEBUG 付きでコンパイルして実行
 #   make build F=abc/483/a.cpp   コンパイルだけ (abc/483/a ができる)
+#   make stress F=abc/483/c.cpp  ランダム入力で愚直解 c_naive.cpp と比べる (初回は c_naive.cpp と c_gen.py を作る)
+#                                回数は N=500、乱数のシードを固定するなら SEED=123
 #   make clean                   実行ファイルや *.dSYM、プリコンパイル済みヘッダを削除
 #
 # bits/stdc++.h はプリコンパイルして .pch/ に置く (初回だけ 2 秒ほどかかる)。
@@ -32,6 +34,8 @@ P        ?= a b c d e f g
 TL       ?= 2000
 # TL を超えてからさらにこれだけ待っても終わらなければ打ち切る (ms)
 TLE_KILL := 3000
+N        ?= 500
+SEED     ?=
 
 # F は相対パスでも絶対パス (VS Code の ${file}) でもよい
 REL     := $(patsubst $(CURDIR)/%,%,$(F))
@@ -39,12 +43,14 @@ BIN     := $(basename $(F))
 DIR     := $(dir $(F))
 NAME    := $(notdir $(BIN))
 TESTDIR := $(DIR)test/$(NAME)
+NAIVE   := $(DIR)$(NAME)_naive.cpp
+GEN     := $(DIR)$(NAME)_gen.py
 # abc/483/a.cpp → コンテスト abc483、問題 abc483_a
 FCONTEST := $(word 1,$(subst /, ,$(REL)))$(word 2,$(subst /, ,$(REL)))
 # C=abc483 → abc/483
 CDIR := $(shell echo "$(C)" | sed -E 's|^([a-z]+)([0-9]+)$$|\1/\2|')
 
-.PHONY: new dl build run test debug clean check-f check-c check-oj
+.PHONY: new dl build run test stress debug clean check-f check-c check-oj
 
 check-f:
 	@test -n "$(F)" || { echo "F=<ファイル.cpp> を指定してください (例: make test F=abc/483/a.cpp)"; exit 1; }
@@ -80,6 +86,7 @@ else
 	@$(MAKE) --no-print-directory check-c C="$(C)"
 	@for f in "$(CDIR)"/*.cpp; do \
 		p=$$(basename "$$f" .cpp); \
+		case "$$p" in *_*) continue;; esac; \
 		$(call download,$(CDIR)/,$$p,$(C)); \
 	done
 endif
@@ -133,6 +140,16 @@ test: build
 	rm -f "$$tmp"; \
 	echo "$$pass passed, $$fail failed (最大 $$max ms)"; \
 	test $$fail -eq 0
+
+stress: check-f
+	@created=0; \
+	if [ ! -e "$(NAIVE)" ]; then cp "$(TEMPLATE)" "$(NAIVE)"; echo "create $(NAIVE) (愚直解を書く)"; created=1; fi; \
+	if [ ! -e "$(GEN)" ]; then cp snippets/stress_gen.py "$(GEN)"; echo "create $(GEN) (入力の作り方を書く)"; created=1; fi; \
+	if [ $$created -eq 1 ]; then echo "書けたらもう一度 make stress F=$(F)"; exit 1; fi
+	@$(MAKE) --no-print-directory build F="$(F)"
+	@$(MAKE) --no-print-directory build F="$(NAIVE)"
+	@python3 tools/stress.py --main "$(BIN)" --naive "$(basename $(NAIVE))" --gen "$(GEN)" \
+		--testdir "$(TESTDIR)" --count $(N) --timeout $$(( ($(TL) + $(TLE_KILL)) / 1000 )) $(if $(SEED),--seed $(SEED))
 
 # 拡張子なしの実行ファイル (Mach-O / ELF) とビルド成果物だけを消す
 clean:

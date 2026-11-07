@@ -17,10 +17,12 @@ make dl  C=abc483              # コンテスト開始後、全問題のサン�
 make test F=abc/483/a.cpp      # サンプルで判定（AC / WA / TLE / RE と実行時間を表示）
 make test F=abc/483/a.cpp TL=4000  # 実行時間制限が 2 秒でない問題（単位 ms）
 make run  F=abc/483/a.cpp      # 手で入力して試す
+make stress F=abc/483/c.cpp    # ランダム入力で愚直解と比べる（下を参照）
 make debug F=abc/483/a.cpp     # _GLIBCXX_DEBUG 付きで実行（範囲外アクセスを検出）
 ```
 
 - 提出はブラウザで行う。
+- `make stress` は、サンプルは通るのに WA のときに使う。初回は `c_naive.cpp`（愚直解）と `c_gen.py`（入力を作る `gen(r)`）が作られるので、両方書いてからもう一度実行する。食い違う入力が見つかると表示し、`test/c/stress-*.in` に保存するので、直したあと `make test` で確かめられる。回数は `N=500`、シードの固定は `SEED=123`。
 - VS Code では、ファイルを開いた状態でビルドタスク（⌘⇧B）が `make build`、テストタスクが `make test` になっている。
 - AtCoder Library（v1.5.1）を `lib/atcoder/` に置いてある。`#include <atcoder/all>` と書けば `make` でも VS Code のタスクでもそのまま使える（Docker 内は `/usr/local/include` に入っている）。
 - `make build` / `test` / `debug` は `bits/stdc++.h` をプリコンパイルして `.pch/` に置いている（初回だけ 2 秒ほど余計にかかる。1 つ 180MB 程度あり、`make clean` で消える）。
@@ -130,6 +132,7 @@ for (int i = 0; i <= S_len - T_len; i++) {
 | ファイル | 内容 |
 | --- | --- |
 | `template.cpp` | コンテスト用の基本テンプレート。マクロ（`rep` 系、`ALL` / `RALL`、`Yes` / `No` / `YES` / `NO`）、型（`ll`、`P`、`mint`）、定数（`INF`、`LINF`、`MOD`）、4 方向 `dx`/`dy` と 8 方向 `dx8`/`dy8`、`chmin` / `chmax`。AtCoder Library も読み込み済み |
+| `stress_gen.py` | `make stress` 用の入力生成器のひな形 |
 | `bit_full_search.cpp` | bit 全探索、部分マスクの列挙 |
 | `permutation.cpp` | `next_permutation` による順列全探索 |
 | `binary_search.cpp` | 答えで二分探索（めぐる式）、`lower_bound` / `upper_bound` の使い方 |
