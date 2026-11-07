@@ -1,0 +1,14 @@
+
+services:
+  cp:
+    build: .
+    container_name: cp
+    working_dir: /work
+    volumes:
+      - .:/work
+      - ccache:/ccache
+    tty: true
+    stdin_open: true
+
+volumes:
+  ccache:

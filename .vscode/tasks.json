@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "make build (アクティブなファイル)",
+      "type": "shell",
+      "command": "make build F='${file}'",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": ["$gcc"],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "make test (アクティブなファイル)",
+      "type": "shell",
+      "command": "make test F='${file}'",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": ["$gcc"],
+      "group": { "kind": "test", "isDefault": true }
+    },
+    {
+      "label": "g++-16 デバッグビルド (アクティブなファイル)",
+      "type": "cppbuild",
+      "command": "/opt/homebrew/bin/g++-16",
+      "args": [
+        "-std=gnu++23",
+        "-fdiagnostics-color=always",
+        "-g",
+        "${file}",
+        "-o",
+        "${fileDirname}/${fileBasenameNoExtension}"
+      ],
+      "options": { "cwd": "${fileDirname}" },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

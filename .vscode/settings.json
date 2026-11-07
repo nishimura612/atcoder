@@ -1,0 +1,9 @@
+{
+  // 標準ヘッダーを開くたびに files.associations へ自動追記されるのを止める
+  "C_Cpp.autoAddFileAssociations": false,
+  "files.associations": {
+    "*.json": "jsonc",
+    "*.jsonnet": "jsonnet",
+    "*.tcc": "cpp"
+  }
+}

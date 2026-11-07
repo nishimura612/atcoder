@@ -1,0 +1,107 @@
+# AtCoder 用ビルド補助
+#
+# コンテストを始める
+#   make new C=abc483            abc/483/a.cpp 〜 g.cpp をテンプレートから作る (P="a b c d" で問題を指定)
+#   make dl  C=abc483            abc/483/ の全問題のサンプルを test/<問題>/ にダウンロード
+#   make dl  F=abc/483/a.cpp     1 問だけダウンロード
+#
+# 解く
+#   make test  F=abc/483/a.cpp   test/a/*.in を流して *.out と比較 (AC / WA を表示)
+#   make run   F=abc/483/a.cpp   コンパイルして標準入力で実行
+#   make debug F=abc/483/a.cpp   -g と _GLIBCXX_DEBUG 付きでコンパイルして実行
+#   make build F=abc/483/a.cpp   コンパイルだけ (abc/483/a ができる)
+#   make clean                   実行ファイルや *.dSYM を削除
+
+CXX      := g++-16
+CXXFLAGS := -std=gnu++23 -O2 -Wall -Wextra
+DBGFLAGS := -std=gnu++23 -O0 -g -Wall -Wextra -D_GLIBCXX_DEBUG
+TEMPLATE := snippets/template.cpp
+P        ?= a b c d e f g
+
+# F は相対パスでも絶対パス (VS Code の ${file}) でもよい
+REL     := $(patsubst $(CURDIR)/%,%,$(F))
+BIN     := $(basename $(F))
+DIR     := $(dir $(F))
+NAME    := $(notdir $(BIN))
+TESTDIR := $(DIR)test/$(NAME)
+# abc/483/a.cpp → コンテスト abc483、問題 abc483_a
+FCONTEST := $(word 1,$(subst /, ,$(REL)))$(word 2,$(subst /, ,$(REL)))
+# C=abc483 → abc/483
+CDIR := $(shell echo "$(C)" | sed -E 's|^([a-z]+)([0-9]+)$$|\1/\2|')
+
+.PHONY: new dl build run test debug clean check-f check-c check-oj
+
+check-f:
+	@test -n "$(F)" || { echo "F=<ファイル.cpp> を指定してください (例: make test F=abc/483/a.cpp)"; exit 1; }
+	@test -f "$(F)" || { echo "$(F) が見つかりません"; exit 1; }
+
+check-c:
+	@echo "$(C)" | grep -qE '^[a-z]+[0-9]+$$' || { echo "C=<コンテスト名> を指定してください (例: make new C=abc483)"; exit 1; }
+
+check-oj:
+	@command -v oj > /dev/null || { echo "oj がありません: uv tool install --python 3.12 --with setuptools online-judge-tools"; exit 1; }
+
+new: check-c
+	@mkdir -p "$(CDIR)"
+	@for p in $(P); do \
+		f="$(CDIR)/$$p.cpp"; \
+		if [ -e "$$f" ]; then echo "skip   $$f (既にある)"; else cp "$(TEMPLATE)" "$$f"; echo "create $$f"; fi; \
+	done
+
+# 1 問分のダウンロード: $(call download,ディレクトリ,問題,コンテスト)
+define download
+	if [ -d "$(1)test/$(2)" ]; then \
+		echo "skip   $(1)test/$(2) (既にある)"; \
+	else \
+		oj d "https://atcoder.jp/contests/$(3)/tasks/$(3)_$(2)" -d "$(1)test/$(2)" 2>&1 | grep -E '^\[(SUCCESS|ERROR|FAILURE)\]' | grep -v 'saved to' ; \
+		if [ -d "$(1)test/$(2)" ]; then echo "ok     $(1)test/$(2)"; else echo "failed $(3)_$(2)"; fi; \
+	fi
+endef
+
+dl: check-oj
+ifneq ($(F),)
+	@$(call download,$(DIR),$(NAME),$(FCONTEST))
+else
+	@$(MAKE) --no-print-directory check-c C="$(C)"
+	@for f in "$(CDIR)"/*.cpp; do \
+		p=$$(basename "$$f" .cpp); \
+		$(call download,$(CDIR)/,$$p,$(C)); \
+	done
+endif
+
+build: check-f
+	$(CXX) $(CXXFLAGS) "$(F)" -o "$(BIN)"
+
+run: build
+	@"$(BIN)"
+
+debug: check-f
+	$(CXX) $(DBGFLAGS) "$(F)" -o "$(BIN)"
+	@"$(BIN)"
+
+test: build
+	@test -d "$(TESTDIR)" || { echo "$(TESTDIR) がありません (make dl F=$(F) で取得)"; exit 1; }
+	@pass=0; fail=0; tmp=$$(mktemp); \
+	for in in "$(TESTDIR)"/*.in; do \
+		out="$${in%.in}.out"; name=$$(basename "$$in" .in); \
+		"$(BIN)" < "$$in" > "$$tmp"; \
+		if diff -qbB "$$tmp" "$$out" > /dev/null; then \
+			echo "  AC  $$name"; pass=$$((pass+1)); \
+		else \
+			echo "  WA  $$name"; fail=$$((fail+1)); \
+			echo "  --- expected"; sed 's/^/    /' "$$out"; \
+			echo "  --- actual";   sed 's/^/    /' "$$tmp"; \
+		fi; \
+	done; \
+	rm -f "$$tmp"; \
+	echo "$$pass passed, $$fail failed"; \
+	test $$fail -eq 0
+
+# 拡張子なしの実行ファイル (Mach-O / ELF) とビルド成果物だけを消す
+clean:
+	@find . -path ./.git -prune -o -type f ! -name '*.*' -perm -u+x -print \
+		| while read f; do \
+			case "$$(file -b "$$f")" in Mach-O*|ELF*) echo "rm $$f"; rm -f "$$f";; esac; \
+		done
+	@find . -path ./.git -prune -o -type d -name '*.dSYM' -print -exec rm -rf {} +
+	@find . -path ./.git -prune -o -type f -name '*.o' -print -exec rm -f {} \;
