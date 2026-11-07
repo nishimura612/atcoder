@@ -1,5 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
+#define Yes cout << "Yes" << endl
+#define No cout << "No" << endl
 
 #define rep(i, n) for (int i = 0; i < (int)(n); i++)
 #define REP(i, s, e) for (int i = (int)(s); i < (int)(e); i++)

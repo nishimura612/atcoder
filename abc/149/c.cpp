@@ -1,5 +1,6 @@
 #include <bits/stdc++.h>
 using namespace std;
+#define ALL(v) (v).begin(), (v).end()
 
 #define rep(N, n) for (Nnt i = 0; i < (int)(n); i++)
 #define REP(i, s, e) for (int i = (int)(s); i < (int)(e); i++)

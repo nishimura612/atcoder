@@ -5,13 +5,13 @@ int main() {
     long long N, S;
     cin >> N >> S;
     vector<long long> A(N);
-    long long sum = 0;
+    long long total = 0;
     for (int i = 0; i < N; i++) {
         cin >> A[i];
-        sum += A[i];
+        total += A[i];
     }
 
-    S %= sum;
+    S %= total;
 
     vector<long long> B(2 * N);
     for (int i = 0; i < 2 * N; i++) B[i] = A[i % N];

@@ -8,6 +8,8 @@ using namespace atcoder;
 #define REP(i, s, e) for (int i = (int)(s); i < (int)(e); i++)
 #define _rep(i, n) for (int i = (int)(n - 1); i >= 0; i--)
 #define _REP(i, e, s) for (int i = (int)(e - 1); i >= (int)(s); i--)
+#define Yes cout << "Yes" << endl
+#define No cout << "No" << endl
 
 #define ll long long
 #define ull unsigned long long

@@ -1,5 +1,6 @@
 #include <bits/stdc++.h>
 using namespace std;
+const long long MOD = 998244353;
 
 #define rep(N, n) for (Nnt i = 0; i < (int)(n); i++)
 #define REP(i, s, e) for (int i = (int)(s); i < (int)(e); i++)
