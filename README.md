@@ -150,6 +150,20 @@ for (int i = 0; i <= S_len - T_len; i++) {
 | `string.cpp` | 置換、大文字小文字、反転、ランレングス圧縮、検索 |
 | `sort.cpp` | 比較関数・複数キーのソート、挿入ソート・バブルソート |
 
+AtCoder Library（`lib/atcoder/`）の使い方。入力例・出力例は、なるべく AtCoder Library Practice Contest のサンプルを使っている。
+
+| ファイル | 内容 |
+| --- | --- |
+| `acl_dsu.cpp` | `dsu`（Union-Find）。併合、同じグループか、グループ分け |
+| `acl_fenwick.cpp` | `fenwick_tree`（BIT）。1 点加算・区間和、転倒数 |
+| `acl_segtree.cpp` | `segtree`。1 点更新・区間最大、`max_right` による二分探索 |
+| `acl_lazy_segtree.cpp` | `lazy_segtree`。区間アフィン変換・区間和、区間加算・区間最小 |
+| `acl_modint.cpp` | `modint998244353`。四則演算、`pow`、`inv`、階乗の前計算による nCk |
+| `acl_scc.cpp` | `scc_graph`（強連結成分分解）。トポロジカル順のグループ分け |
+| `acl_maxflow.cpp` | `mf_graph`（最大流）。最大流と最小カット |
+| `acl_string.cpp` | `suffix_array`、`lcp_array`、`z_algorithm`。異なる部分文字列の数 |
+| `acl_math.cpp` | `convolution`、`pow_mod`、`inv_mod`、`crt`、`floor_sum` |
+
 ---
 
 ## 3. 全探索
