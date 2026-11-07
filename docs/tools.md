@@ -60,7 +60,7 @@
 - v1.5.1 のヘッダを `lib/atcoder/` に置いている。`#include <atcoder/all>` と書けば `make` でも VS Code でもそのまま使える。
 - `snippets/template.cpp` は最初から読み込んでいる（`using mint = modint998244353;` も定義済み）。読み込むとコンパイルが 1 秒ほど遅くなるので、気になる問題では 2 行消す。
 - 使い方の例は `snippets/acl_*.cpp`（[テンプレートとスニペット](templates.md)）。
-- Docker 内は `/usr/local/include` に入っている。
+- Docker 内でも、マウントされたリポジトリの `lib/` をそのまま使う。
 
 ## VS Code
 
@@ -85,4 +85,5 @@
 `docker compose run --rm cp bash` などで入る。リポジトリは `/work` にマウントされる。
 
 - イメージは `gcc:16.2-trixie`。`g++-16` で呼べるようにしてある。
-- `oj`、AtCoder Library、ccache 入り。
+- `oj`（`setuptools` 入り）と ccache が入っている。AtCoder Library はリポジトリの `lib/` を使う。
+- Docker 内で `make` するとプリコンパイル済みヘッダは `.pch/aarch64-linux-gnu/` に別に作られるので、ホストのものとは混ざらない。

@@ -10,12 +10,11 @@ RUN apt-get update \
     ripgrep \
  && pipx ensurepath \
  && pipx install online-judge-tools \
+ # Python 3.12 以降は distutils がないので、oj が起動するよう setuptools を足す
+ && pipx inject online-judge-tools setuptools \
  && rm -rf /var/lib/apt/lists/*
 
-# AtCoder Library (#include <atcoder/all> で使える)
-RUN git clone --depth 1 --branch v1.5.1 https://github.com/atcoder/ac-library.git /tmp/acl \
- && cp -r /tmp/acl/atcoder /usr/local/include/ \
- && rm -rf /tmp/acl
+# AtCoder Library はリポジトリの lib/atcoder を使う (Makefile が -I lib を付ける)
 
 # ホスト (Homebrew) と同じ g++-16 という名前で呼べるようにする
 RUN ln -s "$(command -v g++)" /usr/local/bin/g++-16
