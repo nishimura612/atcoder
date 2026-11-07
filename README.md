@@ -127,7 +127,7 @@ for (int i = 0; i <= S_len - T_len; i++) {
 
 | ファイル | 内容 |
 | --- | --- |
-| `template.cpp` | コンテスト用の基本テンプレート（マクロ・型・定数・`dx`/`dy`） |
+| `template.cpp` | コンテスト用の基本テンプレート。マクロ（`rep` 系、`ALL` / `RALL`、`Yes` / `No` / `YES` / `NO`）、型（`ll`、`P`、`mint`）、定数（`INF`、`LINF`、`MOD`）、4 方向 `dx`/`dy` と 8 方向 `dx8`/`dy8`、`chmin` / `chmax`。AtCoder Library も読み込み済み |
 | `bit_full_search.cpp` | bit 全探索、部分マスクの列挙 |
 | `permutation.cpp` | `next_permutation` による順列全探索 |
 | `binary_search.cpp` | 答えで二分探索（めぐる式）、`lower_bound` / `upper_bound` の使い方 |
