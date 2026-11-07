@@ -10,6 +10,7 @@
 #                                実行時間制限は TL=2000 (ms)。問題に合わせて TL=4000 などで変える
 #   make run   F=abc/483/a.cpp   コンパイルして標準入力で実行
 #   make debug F=abc/483/a.cpp   -g と _GLIBCXX_DEBUG 付きでコンパイルして実行
+#   make debug-build F=...       ↑のコンパイルだけ (VS Code のデバッガーが使う)
 #   make build F=abc/483/a.cpp   コンパイルだけ (abc/483/a ができる)
 #   make stress F=abc/483/c.cpp  ランダム入力で愚直解 c_naive.cpp と比べる (初回は c_naive.cpp と c_gen.py を作る)
 #                                回数は N=500、乱数のシードを固定するなら SEED=123
@@ -50,7 +51,7 @@ FCONTEST := $(word 1,$(subst /, ,$(REL)))$(word 2,$(subst /, ,$(REL)))
 # C=abc483 → abc/483
 CDIR := $(shell echo "$(C)" | sed -E 's|^([a-z]+)([0-9]+)$$|\1/\2|')
 
-.PHONY: new dl build run test stress debug clean check-f check-c check-oj
+.PHONY: new dl build run test stress debug debug-build clean check-f check-c check-oj
 
 check-f:
 	@test -n "$(F)" || { echo "F=<ファイル.cpp> を指定してください (例: make test F=abc/483/a.cpp)"; exit 1; }
@@ -111,8 +112,10 @@ build: check-f $(PCH)
 run: build
 	@"$(BIN)"
 
-debug: check-f $(DBGPCH)
+debug-build: check-f $(DBGPCH)
 	$(CXX) $(DBGFLAGS) -I$(PCHROOT)/debug -Winvalid-pch "$(F)" -o "$(BIN)"
+
+debug: debug-build
 	@"$(BIN)"
 
 test: build

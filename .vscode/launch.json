@@ -1,0 +1,43 @@
+{
+  // 解答の .cpp を開いた状態で F5 (実行とデバッグ) で起動する。
+  // 拡張機能 CodeLLDB (vadimcn.vscode-lldb) を使う。Apple Silicon の Mac では gdb が動かないので lldb。
+  // 起動前に make debug-build で -g と _GLIBCXX_DEBUG 付きでコンパイルする。
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "デバッグ (sample-1 を入力)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${fileDirname}/${fileBasenameNoExtension}",
+      "cwd": "${fileDirname}",
+      "stdio": ["${fileDirname}/test/${fileBasenameNoExtension}/sample-1.in", null, null],
+      "preLaunchTask": "make debug-build (アクティブなファイル)"
+    },
+    {
+      "name": "デバッグ (入力ファイルを選ぶ)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${fileDirname}/${fileBasenameNoExtension}",
+      "cwd": "${fileDirname}",
+      "stdio": ["${fileDirname}/test/${fileBasenameNoExtension}/${input:testCase}.in", null, null],
+      "preLaunchTask": "make debug-build (アクティブなファイル)"
+    },
+    {
+      "name": "デバッグ (ターミナルで手入力)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${fileDirname}/${fileBasenameNoExtension}",
+      "cwd": "${fileDirname}",
+      "terminal": "integrated",
+      "preLaunchTask": "make debug-build (アクティブなファイル)"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "testCase",
+      "type": "promptString",
+      "description": "test/<問題>/ の中の入力ファイル名 (.in を除く。例: sample-2, stress-1)",
+      "default": "sample-2"
+    }
+  ]
+}
