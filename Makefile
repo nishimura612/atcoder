@@ -10,13 +10,22 @@
 #   make run   F=abc/483/a.cpp   コンパイルして標準入力で実行
 #   make debug F=abc/483/a.cpp   -g と _GLIBCXX_DEBUG 付きでコンパイルして実行
 #   make build F=abc/483/a.cpp   コンパイルだけ (abc/483/a ができる)
-#   make clean                   実行ファイルや *.dSYM を削除
+#   make clean                   実行ファイルや *.dSYM、プリコンパイル済みヘッダを削除
+#
+# bits/stdc++.h はプリコンパイルして .pch/ に置く (初回だけ 2 秒ほどかかる)。
+# コンパイラやオプションが変わると .gch は使われないので、Makefile を変えたら作り直す。
 
 CXX      := g++-16
 # lib/atcoder に AtCoder Library (v1.5.1) を置いている → #include <atcoder/all> が使える
 ACL      := -I$(CURDIR)/lib
 CXXFLAGS := -std=gnu++23 -O2 -Wall -Wextra $(ACL)
 DBGFLAGS := -std=gnu++23 -O0 -g -Wall -Wextra -D_GLIBCXX_DEBUG $(ACL)
+
+# プリコンパイル済みヘッダ。オプションが同じでないと使えないので通常用とデバッグ用を分ける。
+# Docker 内の g++ と混ざらないよう、ターゲット名 (aarch64-apple-darwin... など) で分ける。
+PCHROOT := .pch/$(shell $(CXX) -dumpmachine 2>/dev/null)
+PCH     := $(PCHROOT)/release/bits/stdc++.h.gch
+DBGPCH  := $(PCHROOT)/debug/bits/stdc++.h.gch
 TEMPLATE := snippets/template.cpp
 P        ?= a b c d e f g
 
@@ -71,14 +80,28 @@ else
 	done
 endif
 
-build: check-f
-	$(CXX) $(CXXFLAGS) "$(F)" -o "$(BIN)"
+# $(call make-pch,出力先,オプション)
+define make-pch
+	@mkdir -p $(dir $(1))
+	@echo "プリコンパイル済みヘッダを作成: $(1)"
+	@echo '#include <bits/stdc++.h>' > $(1:.gch=)
+	@$(CXX) $(2) -x c++-header $(1:.gch=) -o $(1)
+endef
+
+$(PCH): Makefile
+	$(call make-pch,$@,$(CXXFLAGS))
+
+$(DBGPCH): Makefile
+	$(call make-pch,$@,$(DBGFLAGS))
+
+build: check-f $(PCH)
+	$(CXX) $(CXXFLAGS) -I$(PCHROOT)/release -Winvalid-pch "$(F)" -o "$(BIN)"
 
 run: build
 	@"$(BIN)"
 
-debug: check-f
-	$(CXX) $(DBGFLAGS) "$(F)" -o "$(BIN)"
+debug: check-f $(DBGPCH)
+	$(CXX) $(DBGFLAGS) -I$(PCHROOT)/debug -Winvalid-pch "$(F)" -o "$(BIN)"
 	@"$(BIN)"
 
 test: build
@@ -107,3 +130,4 @@ clean:
 		done
 	@find . -path ./.git -prune -o -type d -name '*.dSYM' -print -exec rm -rf {} +
 	@find . -path ./.git -prune -o -type f -name '*.o' -print -exec rm -f {} \;
+	@if [ -d .pch ]; then echo "rm -r .pch"; rm -rf .pch; fi

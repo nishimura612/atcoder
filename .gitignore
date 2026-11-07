@@ -14,3 +14,6 @@
 !lib/atcoder/*
 
 .DS_Store
+
+# プリコンパイル済みヘッダ (make が作る)
+.pch/

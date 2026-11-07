@@ -22,6 +22,7 @@ make debug F=abc/483/a.cpp     # _GLIBCXX_DEBUG 付きで実行（範囲外ア�
 - 提出はブラウザで行う。
 - VS Code では、ファイルを開いた状態でビルドタスク（⌘⇧B）が `make build`、テストタスクが `make test` になっている。
 - AtCoder Library（v1.5.1）を `lib/atcoder/` に置いてある。`#include <atcoder/all>` と書けば `make` でも VS Code のタスクでもそのまま使える（Docker 内は `/usr/local/include` に入っている）。
+- `make build` / `test` / `debug` は `bits/stdc++.h` をプリコンパイルして `.pch/` に置いている（初回だけ 2 秒ほど余計にかかる。1 つ 180MB 程度あり、`make clean` で消える）。
 - `oj`（online-judge-tools）はホストに入っている。入れ直すときは `uv tool install --python 3.12 --with setuptools online-judge-tools`。
 
 ---
