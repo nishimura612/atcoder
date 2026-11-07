@@ -6,7 +6,8 @@
 #   make dl  F=abc/483/a.cpp     1 問だけダウンロード
 #
 # 解く
-#   make test  F=abc/483/a.cpp   test/a/*.in を流して *.out と比較 (AC / WA を表示)
+#   make test  F=abc/483/a.cpp   test/a/*.in を流して *.out と比較 (AC / WA / TLE / RE と実行時間を表示)
+#                                実行時間制限は TL=2000 (ms)。問題に合わせて TL=4000 などで変える
 #   make run   F=abc/483/a.cpp   コンパイルして標準入力で実行
 #   make debug F=abc/483/a.cpp   -g と _GLIBCXX_DEBUG 付きでコンパイルして実行
 #   make build F=abc/483/a.cpp   コンパイルだけ (abc/483/a ができる)
@@ -28,6 +29,9 @@ PCH     := $(PCHROOT)/release/bits/stdc++.h.gch
 DBGPCH  := $(PCHROOT)/debug/bits/stdc++.h.gch
 TEMPLATE := snippets/template.cpp
 P        ?= a b c d e f g
+TL       ?= 2000
+# TL を超えてからさらにこれだけ待っても終わらなければ打ち切る (ms)
+TLE_KILL := 3000
 
 # F は相対パスでも絶対パス (VS Code の ${file}) でもよい
 REL     := $(patsubst $(CURDIR)/%,%,$(F))
@@ -106,20 +110,28 @@ debug: check-f $(DBGPCH)
 
 test: build
 	@test -d "$(TESTDIR)" || { echo "$(TESTDIR) がありません (make dl F=$(F) で取得)"; exit 1; }
-	@pass=0; fail=0; tmp=$$(mktemp); \
+	@pass=0; fail=0; max=0; tmp=$$(mktemp); \
+	: "macOS は新しい実行ファイルの初回起動が 200 ms ほど遅いので、1 回空回ししておく"; \
+	perl tools/run.pl $(TL) "$(BIN)" "$$(ls "$(TESTDIR)"/*.in | head -1)" /dev/null > /dev/null; \
 	for in in "$(TESTDIR)"/*.in; do \
 		out="$${in%.in}.out"; name=$$(basename "$$in" .in); \
-		"$(BIN)" < "$$in" > "$$tmp"; \
-		if diff -qbB "$$tmp" "$$out" > /dev/null; then \
-			echo "  AC  $$name"; pass=$$((pass+1)); \
-		else \
-			echo "  WA  $$name"; fail=$$((fail+1)); \
+		set -- $$(perl tools/run.pl $$(( $(TL) + $(TLE_KILL) )) "$(BIN)" "$$in" "$$tmp"); \
+		ms=$$1; killed=$$2; code=$$3; \
+		if [ $$ms -gt $$max ]; then max=$$ms; fi; \
+		if [ $$killed -eq 1 ]; then v=TLE; note="($$ms ms で打ち切り)"; \
+		elif [ $$code -ne 0 ]; then v=RE; note="(終了コード $$code)"; \
+		elif ! diff -qbB "$$tmp" "$$out" > /dev/null; then v=WA; note=""; \
+		elif [ $$ms -gt $(TL) ]; then v=TLE; note="(制限 $(TL) ms)"; \
+		else v=AC; note=""; fi; \
+		printf "  %-3s %-10s %5d ms %s\n" $$v "$$name" $$ms "$$note"; \
+		if [ $$v = AC ]; then pass=$$((pass+1)); else fail=$$((fail+1)); fi; \
+		if [ $$v = WA ] || [ $$v = RE ]; then \
 			echo "  --- expected"; sed 's/^/    /' "$$out"; \
 			echo "  --- actual";   sed 's/^/    /' "$$tmp"; \
 		fi; \
 	done; \
 	rm -f "$$tmp"; \
-	echo "$$pass passed, $$fail failed"; \
+	echo "$$pass passed, $$fail failed (最大 $$max ms)"; \
 	test $$fail -eq 0
 
 # 拡張子なしの実行ファイル (Mach-O / ELF) とビルド成果物だけを消す

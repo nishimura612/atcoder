@@ -14,7 +14,8 @@ C++ で AtCoder を解くときの注意点、これまでの解答で使った�
 ```sh
 make new C=abc483              # abc/483/a.cpp 〜 g.cpp をテンプレートから作る（P="a b c d" で問題を指定）
 make dl  C=abc483              # コンテスト開始後、全問題のサンプルを abc/483/test/<問題>/ に取得
-make test F=abc/483/a.cpp      # サンプルで判定（AC / WA を表示）
+make test F=abc/483/a.cpp      # サンプルで判定（AC / WA / TLE / RE と実行時間を表示）
+make test F=abc/483/a.cpp TL=4000  # 実行時間制限が 2 秒でない問題（単位 ms）
 make run  F=abc/483/a.cpp      # 手で入力して試す
 make debug F=abc/483/a.cpp     # _GLIBCXX_DEBUG 付きで実行（範囲外アクセスを検出）
 ```
