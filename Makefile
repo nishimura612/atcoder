@@ -56,6 +56,7 @@ CDIR := $(shell echo "$(C)" | sed -E 's|^([a-z]+)([0-9]+)$$|\1/\2|')
 check-f:
 	@test -n "$(F)" || { echo "F=<ファイル.cpp> を指定してください (例: make test F=abc/483/a.cpp)"; exit 1; }
 	@test -f "$(F)" || { echo "$(F) が見つかりません"; exit 1; }
+	@case "$(F)" in *.cpp) ;; *) echo "$(F) は .cpp ではありません (VS Code では解答の .cpp を開いた状態で実行する)"; exit 1;; esac
 
 check-c:
 	@echo "$(C)" | grep -qE '^[a-z]+[0-9]+$$' || { echo "C=<コンテスト名> を指定してください (例: make new C=abc483)"; exit 1; }
