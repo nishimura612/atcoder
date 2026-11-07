@@ -12,6 +12,9 @@ import random
 import subprocess
 import sys
 
+# 生成器を import したときに <問題>/__pycache__/ を作らない
+sys.dont_write_bytecode = True
+
 
 def load_gen(path):
     spec = importlib.util.spec_from_file_location("gen_module", path)
