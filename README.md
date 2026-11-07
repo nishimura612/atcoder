@@ -25,6 +25,7 @@ make debug F=abc/483/a.cpp     # _GLIBCXX_DEBUG 付きで実行（範囲外ア�
 - `make stress` は、サンプルは通るのに WA のときに使う。初回は `c_naive.cpp`（愚直解）と `c_gen.py`（入力を作る `gen(r)`）が作られるので、両方書いてからもう一度実行する。食い違う入力が見つかると表示し、`test/c/stress-*.in` に保存するので、直したあと `make test` で確かめられる。回数は `N=500`、シードの固定は `SEED=123`。
 - VS Code では、ファイルを開いた状態でビルドタスク（⌘⇧B）が `make build`、テストタスクが `make test` になっている。
 - VS Code のデバッガーは、解答の `.cpp` を開いて F5。`sample-1` を入力にして起動し、ブレークポイントで止めて変数を見られる。「実行とデバッグ」の一覧から、入力ファイルを選ぶ構成と、ターミナルで手入力する構成も選べる（拡張機能 CodeLLDB を使う）。
+- VS Code のスニペット（`.vscode/cpp.code-snippets`）: `.cpp` でプレフィックスを打って Tab で展開する。入力は `inv`（配列）/ `graph` / `wgraph` / `grid`、探索は `dfs` / `dfstree` / `bfs` / `gridbfs` / `dijkstra` / `bsearch` / `bitfull` / `perm`、前処理は `cumsum` / `compress` / `vv`、出力は `yn` / `fixed` / `dbg`、main の外に書くものは `segop` / `comb` / `isprime` / `sieve` / `divisors` / `factorize`、ほかに `lb` / `pqmin`。
 - AtCoder Library（v1.5.1）を `lib/atcoder/` に置いてある。`#include <atcoder/all>` と書けば `make` でも VS Code のタスクでもそのまま使える（Docker 内は `/usr/local/include` に入っている）。
 - `make build` / `test` / `debug` は `bits/stdc++.h` をプリコンパイルして `.pch/` に置いている（初回だけ 2 秒ほど余計にかかる。1 つ 180MB 程度あり、`make clean` で消える）。
 - `oj`（online-judge-tools）はホストに入っている。入れ直すときは `uv tool install --python 3.12 --with setuptools online-judge-tools`。

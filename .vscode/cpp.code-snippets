@@ -1,0 +1,372 @@
+// C++ 用スニペット（このリポジトリだけで有効）。
+// .cpp でプレフィックス（dfs、bfs、yn など）を打って Tab または Enter で展開する。
+// $1, ${1:N} は展開後に Tab で順に移動して書き換える場所。
+// snippets/template.cpp の rep / ALL / ll / LINF / chmin / dy / dx / mint を前提にしている。
+{
+  "配列を読む": {
+    "scope": "cpp",
+    "prefix": "inv",
+    "body": [
+      "int ${1:N};",
+      "cin >> $1;",
+      "vector<${2:int}> ${3:A}($1);",
+      "rep(i, $1) cin >> $3[i];",
+      "$0"
+    ],
+    "description": "配列を読む"
+  },
+  "2 次元 vector": {
+    "scope": "cpp",
+    "prefix": "vv",
+    "body": [
+      "vector<vector<${1:int}>> ${2:dp}(${3:N}, vector<$1>(${4:M}, ${5:0}));"
+    ],
+    "description": "2 次元 vector"
+  },
+  "グラフ（隣接リスト）を読む。1-indexed の入力を 0-indexed に": {
+    "scope": "cpp",
+    "prefix": "graph",
+    "body": [
+      "int ${1:N}, ${2:M};",
+      "cin >> $1 >> $2;",
+      "vector<vector<int>> ${3:G}($1);",
+      "rep(i, $2) {",
+      "    int a, b;",
+      "    cin >> a >> b;",
+      "    a--, b--;",
+      "    $3[a].push_back(b);",
+      "    $3[b].push_back(a);  // 有向グラフならこの行を消す",
+      "}",
+      "$0"
+    ],
+    "description": "グラフ（隣接リスト）を読む。1-indexed の入力を 0-indexed に"
+  },
+  "重み付きグラフを読む（{行き先, 重み}）": {
+    "scope": "cpp",
+    "prefix": "wgraph",
+    "body": [
+      "int ${1:N}, ${2:M};",
+      "cin >> $1 >> $2;",
+      "vector<vector<pair<int, ll>>> ${3:G}($1);",
+      "rep(i, $2) {",
+      "    int a, b;",
+      "    ll c;",
+      "    cin >> a >> b >> c;",
+      "    a--, b--;",
+      "    $3[a].push_back({b, c});",
+      "    $3[b].push_back({a, c});  // 有向グラフならこの行を消す",
+      "}",
+      "$0"
+    ],
+    "description": "重み付きグラフを読む（{行き先, 重み}）"
+  },
+  "グリッドを読む": {
+    "scope": "cpp",
+    "prefix": "grid",
+    "body": [
+      "int ${1:H}, ${2:W};",
+      "cin >> $1 >> $2;",
+      "vector<string> ${3:S}($1);",
+      "rep(i, $1) cin >> $3[i];",
+      "$0"
+    ],
+    "description": "グリッドを読む"
+  },
+  "グラフの再帰 DFS（ラムダ）": {
+    "scope": "cpp",
+    "prefix": "dfs",
+    "body": [
+      "vector<bool> visited(${1:N});",
+      "auto dfs = [&](auto self, int v) -> void {",
+      "    visited[v] = true;",
+      "    for (int nv : ${2:G}[v]) {",
+      "        if (visited[nv]) continue;",
+      "        self(self, nv);",
+      "    }",
+      "};",
+      "dfs(dfs, ${3:0});"
+    ],
+    "description": "グラフの再帰 DFS（ラムダ）"
+  },
+  "木の再帰 DFS（親を渡す）": {
+    "scope": "cpp",
+    "prefix": "dfstree",
+    "body": [
+      "auto dfs = [&](auto self, int v, int p) -> void {",
+      "    for (int nv : ${1:G}[v]) {",
+      "        if (nv == p) continue;",
+      "        $0",
+      "        self(self, nv, v);",
+      "    }",
+      "};",
+      "dfs(dfs, ${2:0}, -1);"
+    ],
+    "description": "木の再帰 DFS（親を渡す）"
+  },
+  "グラフの BFS（最短距離、届かなければ -1）": {
+    "scope": "cpp",
+    "prefix": "bfs",
+    "body": [
+      "vector<int> dist(${1:N}, -1);",
+      "queue<int> que;",
+      "dist[${2:0}] = 0;",
+      "que.push($2);",
+      "while (!que.empty()) {",
+      "    int v = que.front();",
+      "    que.pop();",
+      "    for (int nv : ${3:G}[v]) {",
+      "        if (dist[nv] != -1) continue;",
+      "        dist[nv] = dist[v] + 1;",
+      "        que.push(nv);",
+      "    }",
+      "}"
+    ],
+    "description": "グラフの BFS（最短距離、届かなければ -1）"
+  },
+  "グリッドの BFS（# は壁、届かなければ -1）": {
+    "scope": "cpp",
+    "prefix": "gridbfs",
+    "body": [
+      "vector<vector<int>> dist(${1:H}, vector<int>(${2:W}, -1));",
+      "queue<pair<int, int>> que;",
+      "dist[${3:sy}][${4:sx}] = 0;",
+      "que.push({$3, $4});",
+      "while (!que.empty()) {",
+      "    auto [y, x] = que.front();",
+      "    que.pop();",
+      "    rep(d, 4) {",
+      "        int ny = y + dy[d], nx = x + dx[d];",
+      "        if (ny < 0 || ny >= $1 || nx < 0 || nx >= $2) continue;",
+      "        if (${5:S}[ny][nx] == '#') continue;",
+      "        if (dist[ny][nx] != -1) continue;",
+      "        dist[ny][nx] = dist[y][x] + 1;",
+      "        que.push({ny, nx});",
+      "    }",
+      "}"
+    ],
+    "description": "グリッドの BFS（# は壁、届かなければ -1）"
+  },
+  "ダイクストラ法（G は {行き先, 重み}、届かなければ LINF）": {
+    "scope": "cpp",
+    "prefix": "dijkstra",
+    "body": [
+      "vector<ll> dist(${1:N}, LINF);",
+      "priority_queue<pair<ll, int>, vector<pair<ll, int>>, greater<pair<ll, int>>> pq;",
+      "dist[${2:0}] = 0;",
+      "pq.push({0, $2});",
+      "while (!pq.empty()) {",
+      "    auto [d, v] = pq.top();",
+      "    pq.pop();",
+      "    if (d > dist[v]) continue;  // 古い情報は捨てる",
+      "    for (auto [nv, w] : ${3:G}[v]) {",
+      "        if (chmin(dist[nv], d + w)) pq.push({dist[nv], nv});",
+      "    }",
+      "}"
+    ],
+    "description": "ダイクストラ法（G は {行き先, 重み}、届かなければ LINF）"
+  },
+  "めぐる式二分探索（ok は条件を満たす側）": {
+    "scope": "cpp",
+    "prefix": "bsearch",
+    "body": [
+      "auto check = [&](${1:ll} x) -> bool {",
+      "    $0",
+      "    return true;",
+      "};",
+      "$1 ok = ${2:0}, ng = ${3:LINF};",
+      "while (abs(ng - ok) > 1) {",
+      "    $1 mid = ok + (ng - ok) / 2;",
+      "    if (check(mid)) ok = mid;",
+      "    else ng = mid;",
+      "}"
+    ],
+    "description": "めぐる式二分探索（ok は条件を満たす側）"
+  },
+  "lower_bound で x 以上の最初の位置": {
+    "scope": "cpp",
+    "prefix": "lb",
+    "body": [
+      "lower_bound(ALL(${1:v}), ${2:x}) - $1.begin()"
+    ],
+    "description": "lower_bound で x 以上の最初の位置"
+  },
+  "bit 全探索": {
+    "scope": "cpp",
+    "prefix": "bitfull",
+    "body": [
+      "rep(bit, 1 << ${1:N}) {",
+      "    rep(i, $1) {",
+      "        if (bit >> i & 1) {",
+      "            $0",
+      "        }",
+      "    }",
+      "}"
+    ],
+    "description": "bit 全探索"
+  },
+  "順列全探索（0 〜 N-1 の並べ方すべて）": {
+    "scope": "cpp",
+    "prefix": "perm",
+    "body": [
+      "vector<int> ${2:p}(${1:N});",
+      "iota(ALL($2), 0);",
+      "do {",
+      "    $0",
+      "} while (next_permutation(ALL($2)));"
+    ],
+    "description": "順列全探索（0 〜 N-1 の並べ方すべて）"
+  },
+  "累積和 S[i] = A[0] + ... + A[i-1]": {
+    "scope": "cpp",
+    "prefix": "cumsum",
+    "body": [
+      "vector<ll> ${3:S}(${1:N} + 1);",
+      "rep(i, $1) $3[i + 1] = $3[i] + ${2:A}[i];"
+    ],
+    "description": "累積和 S[i] = A[0] + ... + A[i-1]"
+  },
+  "座標圧縮（A[i] を 0 始まりの順位に置き換える）": {
+    "scope": "cpp",
+    "prefix": "compress",
+    "body": [
+      "vector<${2:int}> vals = ${1:A};",
+      "sort(ALL(vals));",
+      "vals.erase(unique(ALL(vals)), vals.end());",
+      "for (auto& a : $1) a = lower_bound(ALL(vals), a) - vals.begin();"
+    ],
+    "description": "座標圧縮（A[i] を 0 始まりの順位に置き換える）"
+  },
+  "条件で Yes / No を出力": {
+    "scope": "cpp",
+    "prefix": "yn",
+    "body": [
+      "cout << (${1:cond} ? \"Yes\" : \"No\") << endl;"
+    ],
+    "description": "条件で Yes / No を出力"
+  },
+  "小数を 15 桁で出力": {
+    "scope": "cpp",
+    "prefix": "fixed",
+    "body": [
+      "cout << fixed << setprecision(15);"
+    ],
+    "description": "小数を 15 桁で出力"
+  },
+  "cerr でデバッグ出力（提出しても判定に影響しない）": {
+    "scope": "cpp",
+    "prefix": "dbg",
+    "body": [
+      "cerr << \"${1:x} = \" << $1 << endl;"
+    ],
+    "description": "cerr でデバッグ出力（提出しても判定に影響しない）"
+  },
+  "小さい順に取り出す priority_queue": {
+    "scope": "cpp",
+    "prefix": "pqmin",
+    "body": [
+      "priority_queue<${1:ll}, vector<$1>, greater<$1>> ${2:pq};"
+    ],
+    "description": "小さい順に取り出す priority_queue"
+  },
+  "AtCoder Library の segtree（区間最大）": {
+    "scope": "cpp",
+    "prefix": "segop",
+    "body": [
+      "${1:ll} op($1 a, $1 b) { return max(a, b); }  // 区間最小なら min、区間和なら a + b",
+      "$1 e() { return ${2:-LINF}; }                   // 区間最小なら LINF、区間和なら 0",
+      "// segtree<$1, op, e> seg(N);"
+    ],
+    "description": "AtCoder Library の segtree（区間最大）"
+  },
+  "nCk（階乗と逆元の前計算、mint）": {
+    "scope": "cpp",
+    "prefix": "comb",
+    "body": [
+      "struct Combination {",
+      "    vector<mint> fact, inv_fact;",
+      "    Combination(int n) : fact(n + 1), inv_fact(n + 1) {",
+      "        fact[0] = 1;",
+      "        for (int i = 1; i <= n; i++) fact[i] = fact[i - 1] * i;",
+      "        inv_fact[n] = fact[n].inv();",
+      "        for (int i = n; i > 0; i--) inv_fact[i - 1] = inv_fact[i] * i;",
+      "    }",
+      "    mint C(int n, int k) const {",
+      "        if (k < 0 || k > n) return 0;",
+      "        return fact[n] * inv_fact[k] * inv_fact[n - k];",
+      "    }",
+      "};",
+      "// Combination comb(N);  comb.C(n, k)"
+    ],
+    "description": "nCk（階乗と逆元の前計算、mint）"
+  },
+  "素数判定 O(√N)": {
+    "scope": "cpp",
+    "prefix": "isprime",
+    "body": [
+      "bool is_prime(ll n) {",
+      "    if (n < 2) return false;",
+      "    for (ll i = 2; i * i <= n; i++) {",
+      "        if (n % i == 0) return false;",
+      "    }",
+      "    return true;",
+      "}"
+    ],
+    "description": "素数判定 O(√N)"
+  },
+  "エラトステネスの篩（n 以下の素数の一覧）": {
+    "scope": "cpp",
+    "prefix": "sieve",
+    "body": [
+      "vector<int> make_primes(int n) {",
+      "    vector<bool> is_p(n + 1, true);",
+      "    is_p[0] = false;",
+      "    if (n >= 1) is_p[1] = false;",
+      "    for (int i = 2; (ll)i * i <= n; i++) {",
+      "        if (!is_p[i]) continue;",
+      "        for (int j = i * i; j <= n; j += i) is_p[j] = false;",
+      "    }",
+      "    vector<int> primes;",
+      "    for (int i = 2; i <= n; i++) {",
+      "        if (is_p[i]) primes.push_back(i);",
+      "    }",
+      "    return primes;",
+      "}"
+    ],
+    "description": "エラトステネスの篩（n 以下の素数の一覧）"
+  },
+  "約数列挙（昇順）O(√N)": {
+    "scope": "cpp",
+    "prefix": "divisors",
+    "body": [
+      "vector<ll> divisors(ll n) {",
+      "    vector<ll> res;",
+      "    for (ll i = 1; i * i <= n; i++) {",
+      "        if (n % i != 0) continue;",
+      "        res.push_back(i);",
+      "        if (i != n / i) res.push_back(n / i);",
+      "    }",
+      "    sort(ALL(res));",
+      "    return res;",
+      "}"
+    ],
+    "description": "約数列挙（昇順）O(√N)"
+  },
+  "素因数分解（{素数, 指数} の一覧）O(√N)": {
+    "scope": "cpp",
+    "prefix": "factorize",
+    "body": [
+      "vector<pair<ll, int>> factorize(ll n) {",
+      "    vector<pair<ll, int>> res;",
+      "    for (ll p = 2; p * p <= n; p++) {",
+      "        if (n % p != 0) continue;",
+      "        int e = 0;",
+      "        while (n % p == 0) n /= p, e++;",
+      "        res.push_back({p, e});",
+      "    }",
+      "    if (n != 1) res.push_back({n, 1});",
+      "    return res;",
+      "}"
+    ],
+    "description": "素因数分解（{素数, 指数} の一覧）O(√N)"
+  }
+}
