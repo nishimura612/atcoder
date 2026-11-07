@@ -10,5 +10,7 @@
 !*.*
 !Dockerfile
 !Makefile
+# AtCoder Library のヘッダは拡張子なし (atcoder/all など)
+!lib/atcoder/*
 
 .DS_Store

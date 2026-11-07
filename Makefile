@@ -13,8 +13,10 @@
 #   make clean                   実行ファイルや *.dSYM を削除
 
 CXX      := g++-16
-CXXFLAGS := -std=gnu++23 -O2 -Wall -Wextra
-DBGFLAGS := -std=gnu++23 -O0 -g -Wall -Wextra -D_GLIBCXX_DEBUG
+# lib/atcoder に AtCoder Library (v1.5.1) を置いている → #include <atcoder/all> が使える
+ACL      := -I$(CURDIR)/lib
+CXXFLAGS := -std=gnu++23 -O2 -Wall -Wextra $(ACL)
+DBGFLAGS := -std=gnu++23 -O0 -g -Wall -Wextra -D_GLIBCXX_DEBUG $(ACL)
 TEMPLATE := snippets/template.cpp
 P        ?= a b c d e f g
 

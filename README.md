@@ -21,6 +21,7 @@ make debug F=abc/483/a.cpp     # _GLIBCXX_DEBUG 付きで実行（範囲外ア�
 
 - 提出はブラウザで行う。
 - VS Code では、ファイルを開いた状態でビルドタスク（⌘⇧B）が `make build`、テストタスクが `make test` になっている。
+- AtCoder Library（v1.5.1）を `lib/atcoder/` に置いてある。`#include <atcoder/all>` と書けば `make` でも VS Code のタスクでもそのまま使える（Docker 内は `/usr/local/include` に入っている）。
 - `oj`（online-judge-tools）はホストに入っている。入れ直すときは `uv tool install --python 3.12 --with setuptools online-judge-tools`。
 
 ---
@@ -453,7 +454,6 @@ A / B 問題の多くは問題文どおりの実装で、使っている小技�
 | `INF` の定義がない | `abc/127/c.cpp`, `abc/193/b.cpp`, `abc/194/b.cpp` |
 | `MOD` の定義がない | `abc/242/c.cpp`, `abc/248/c.cpp` |
 | `ALL` マクロの定義がない | `abc/149/c.cpp`, `abc/185/a.cpp`, `abc/246/c.cpp` |
-| AtCoder Library（`atcoder/all`）がホストにない | `abc/185/b.cpp`（Docker 内ならビルドできる） |
 | 変数 `sum` を 2 回宣言している | `abc/384/d.cpp` |
 | 関数の中に関数を書いている（括弧の対応崩れ） | `abc/194/a.cpp` |
 

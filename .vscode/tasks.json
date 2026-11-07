@@ -25,6 +25,7 @@
         "-std=gnu++23",
         "-fdiagnostics-color=always",
         "-g",
+        "-I${workspaceFolder}/lib",
         "${file}",
         "-o",
         "${fileDirname}/${fileBasenameNoExtension}"

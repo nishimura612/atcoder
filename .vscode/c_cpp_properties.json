@@ -2,7 +2,7 @@
   "configurations": [
     {
       "name": "Mac",
-      "includePath": ["${workspaceFolder}/**"],
+      "includePath": ["${workspaceFolder}/**", "${workspaceFolder}/lib"],
       "defines": [],
       "compilerPath": "/opt/homebrew/bin/g++-16",
       "cStandard": "c23",
