@@ -1,65 +1,46 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#define rep(i, n) for (int i = 0; i < (int)(n); i++)
-#define REP(i, s, e) for (int i = (int)(s); i < (int)(e); i++)
-#define _rep(i, n) for (int i = (int)(n - 1); i >= 0; i--)
-#define _REP(i, e, s) for (int i = (int)(e - 1); i >= (int)(s); i--)
-
-#define ll int64_t
-#define ull unsigned long long
-
-const int dy[4] = {0, 1, 0, -1};
-const int dx[4] = {1, 0, -1, 0};
-
-#define H_MAX 500
-#define W_MAX 500
-
-#define MAX 200000
-
+// 各頂点で「部分木の値の上位 K 個（降順）」だけ持つ。クエリは K ≤ 20 なのでこれで足りる
+// 子を処理し終えてから親をまとめる（帰りがけ順の木 DP）
 const int K = 20;
-vector<int> x;
-vector<vector<int>> to;
-vector<vector<int>> ans;
-void merge(vector<int>& a, const vector<int> b) {
-    a.insert(a.end(), b.begin(), b.end());
-    sort(a.rbegin(), a.rend());
-    a.resize(K);
-}
+vector<int> X;
+vector<vector<int>> graph;
+vector<vector<int>> top;  // top[v] = v の部分木の値の上位 K 個（降順）
 
-vector<int> dfs(int v, int p = -1) {
-    vector<int> res;
-    res.push_back(x[v]);
-    for (int u : to[v]) {
-        if (u == p) continue;
-        vector<int> d = dfs(u, v);
-        merge(res, d);
+void dfs(int v, int parent) {
+    top[v] = {X[v]};
+    for (int u : graph[v]) {
+        if (u == parent) continue;
+        dfs(u, v);
+        top[v].insert(top[v].end(), top[u].begin(), top[u].end());
+        sort(top[v].rbegin(), top[v].rend());
+        top[v].resize(min<int>(K, top[v].size()));
     }
-    ans[v] = res;
-    return res;
 }
 
 int main() {
-    int n, q;
-    cin >> n >> q;
-    x.reserve(n);
-    rep(i, n) cin >> x[i];
-    to.reserve(n);
-    rep(i, n - 1) {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N, Q;
+    cin >> N >> Q;
+    X.resize(N);
+    for (auto& x : X) cin >> x;
+    graph.resize(N);
+    for (int i = 0; i < N - 1; i++) {
         int a, b;
         cin >> a >> b;
-        a--;
-        b--;
-        to[a].push_back(b);
-        to[b].push_back(a);
+        a--, b--;
+        graph[a].push_back(b);
+        graph[b].push_back(a);
     }
-    ans.reserve(n);
-    dfs(0);
-    rep(i, q) {
+    top.resize(N);
+    dfs(0, -1);
+
+    while (Q--) {
         int v, k;
         cin >> v >> k;
-        v--;
-        k--;
-        cout << ans[v][k] << endl;
+        cout << top[v - 1][k - 1] << '\n';
     }
 }
