@@ -35,7 +35,7 @@ int main() {
         }
     }
     if (!st.empty()) ok = false;
-    cout << (ok ? "Yes" : "No") << endl;
+    cout << (ok ? "Yes" : "No") << '\n';
 }
 
 // (値, 個数) をまとめて積むと、同じものが大量にあっても速い（ABC240 D, ABC247 D）

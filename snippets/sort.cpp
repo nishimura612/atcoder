@@ -62,7 +62,7 @@ int main() {
         v[i] = {s, -p, i + 1};  // 点数は降順にしたいので符号を反転
     }
     sort(v.begin(), v.end());
-    for (auto& [s, p, id] : v) cout << id << endl;
+    for (auto& [s, p, id] : v) cout << id << '\n';
 }
 
 // 比較関数の書き方

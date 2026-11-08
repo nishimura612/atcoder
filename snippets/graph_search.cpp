@@ -89,7 +89,7 @@ int main() {
         dfs(i);  // dfs_stack(i) でも同じ
         components++;
     }
-    cout << components << endl;
+    cout << components << '\n';
 }
 
 // 補足

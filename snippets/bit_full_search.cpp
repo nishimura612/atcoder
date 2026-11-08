@@ -28,7 +28,7 @@ int main() {
         }
         if (sum == K) ok = true;
     }
-    cout << (ok ? "Yes" : "No") << endl;
+    cout << (ok ? "Yes" : "No") << '\n';
 }
 
 // 補足: 立っているビットの部分集合だけを列挙する（ABC269 C Submask）

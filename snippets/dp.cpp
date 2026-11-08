@@ -56,10 +56,10 @@ int main() {
             dp[j] = max(dp[j], dp[j - w[i]] + v[i]);
         }
     }
-    cout << dp[W] << endl;
+    cout << dp[W] << '\n';
 
     // (1) と (3) の呼び出し例
-    // vector<bool> ng(N + 2, false);  cout << stairs(N, ng) << endl;
+    // vector<bool> ng(N + 2, false);  cout << stairs(N, ng) << '\n';
     // N_ = 2, M_ = 3, K_ = 4; memo.assign(N_ + 1, vector<long long>(K_ + 1, -1));
-    // cout << solve(0, 0) << endl;
+    // cout << solve(0, 0) << '\n';
 }

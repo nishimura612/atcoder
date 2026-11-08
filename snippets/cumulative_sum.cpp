@@ -31,7 +31,7 @@ int main() {
     while (Q--) {
         int l, r;
         cin >> l >> r;
-        cout << S[r] - S[l - 1] << endl;
+        cout << S[r] - S[l - 1] << '\n';
     }
 }
 

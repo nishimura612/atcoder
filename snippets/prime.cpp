@@ -70,7 +70,7 @@ int main() {
     long long N;
     cin >> N;
 
-    cout << (is_prime(N) ? "Yes" : "No") << endl;
+    cout << (is_prime(N) ? "Yes" : "No") << '\n';
 
     auto primes = make_primes(N);
     for (size_t i = 0; i < primes.size(); i++) cout << primes[i] << " \n"[i + 1 == primes.size()];

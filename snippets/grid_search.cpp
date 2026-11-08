@@ -76,10 +76,10 @@ int main() {
 
     visited.assign(H, vector<bool>(W, false));
     dfs(sy, sx);
-    cout << (visited[gy][gx] ? "Yes" : "No") << endl;
+    cout << (visited[gy][gx] ? "Yes" : "No") << '\n';
 
     auto dist = bfs({{sy, sx}});
-    cout << dist[gy][gx] << endl;
+    cout << dist[gy][gx] << '\n';
 }
 
 // 補足: 8 方向にしたいとき

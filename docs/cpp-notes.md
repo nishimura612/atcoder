@@ -14,19 +14,19 @@
 using namespace std;
 int main() {
     // 定数同士は int として計算され、コンパイル時にオーバーフローの警告が出る
-    cout << (100000 * 100000) << endl;
+    cout << (100000 * 100000) << '\n';
 
     int x = 100000;
     // x が int なので結果も int。オーバーフローするが警告は出ない
-    cout << (x * x) << endl;
+    cout << (x * x) << '\n';
 
     // 右辺を int で計算した時点であふれ、壊れた値が代入される
     long long y = x * x;
-    cout << y << endl;
+    cout << y << '\n';
 
     // 片方を long long にキャストすると、大きい方の型に合わせて計算されるので正しい
     long long z = x * (long long)x;
-    cout << z << endl;
+    cout << z << '\n';
 }
 ```
 

@@ -62,7 +62,7 @@ int main() {
         if (p == 0)
             uf.unite(x, y);
         else
-            cout << (uf.same(x, y) ? "Yes" : "No") << endl;
+            cout << (uf.same(x, y) ? "Yes" : "No") << '\n';
     }
 }
 

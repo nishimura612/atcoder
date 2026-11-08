@@ -55,7 +55,7 @@ int main() {
     // 包除原理: 全体 − A の倍数 − B の倍数 + (A と B 両方の倍数 = lcm の倍数)
     ll ans = sum_of_multiples(N, 1) - sum_of_multiples(N, A) - sum_of_multiples(N, B) +
              sum_of_multiples(N, my_lcm(A, B));
-    cout << ans << endl;
+    cout << ans << '\n';
 }
 
 // 補足

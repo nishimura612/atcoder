@@ -32,5 +32,5 @@ int main() {
         if (T == Q) b = cnt;
     } while (next_permutation(T.begin(), T.end()));
 
-    cout << abs(a - b) << endl;
+    cout << abs(a - b) << '\n';
 }

@@ -43,7 +43,7 @@ int main() {
         else
             ng = mid;
     }
-    cout << ok << endl;
+    cout << ok << '\n';
 }
 
 // lower_bound / upper_bound の使い方（v はソート済み）

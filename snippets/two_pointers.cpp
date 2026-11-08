@@ -39,7 +39,7 @@ int main() {
         else
             sum -= A[left];
     }
-    cout << ans << endl;
+    cout << ans << '\n';
 }
 
 // 補足: 配列が「ループする」ときは 2 周分つなげてから尺取りする（ABC384 D）

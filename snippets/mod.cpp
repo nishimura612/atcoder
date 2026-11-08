@@ -72,9 +72,9 @@ int main() {
     cin >> n >> k;
     init_comb();
     init_pascal();
-    cout << modpow(2, n) << endl;
-    cout << nCk(n, k) << endl;
-    cout << pascal[n][k] << endl;
+    cout << modpow(2, n) << '\n';
+    cout << nCk(n, k) << '\n';
+    cout << pascal[n][k] << '\n';
 }
 
 // 補足

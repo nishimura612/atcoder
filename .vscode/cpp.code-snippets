@@ -240,7 +240,7 @@
     "scope": "cpp",
     "prefix": "yn",
     "body": [
-      "cout << (${1:cond} ? \"Yes\" : \"No\") << endl;"
+      "cout << (${1:cond} ? \"Yes\" : \"No\") << '\\n';"
     ],
     "description": "条件で Yes / No を出力"
   },
@@ -256,7 +256,7 @@
     "scope": "cpp",
     "prefix": "dbg",
     "body": [
-      "cerr << \"${1:x} = \" << $1 << endl;"
+      "cerr << \"${1:x} = \" << $1 << '\\n';"
     ],
     "description": "cerr でデバッグ出力（提出しても判定に影響しない）"
   },

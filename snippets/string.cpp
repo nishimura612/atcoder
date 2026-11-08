@@ -44,22 +44,22 @@ int main() {
     // 大文字に（小文字は tolower）
     string up = S;
     for (char& c : up) c = toupper(c);
-    cout << up << endl;
+    cout << up << '\n';
 
     // 反転
     string rev(S.rbegin(), S.rend());
-    cout << rev << endl;
+    cout << rev << '\n';
 
     // ランレングス圧縮
     for (auto [c, n] : run_length(S)) cout << c << n;
-    cout << endl;
+    cout << '\n';
 
     // 置換
-    cout << replace_all(S, "b", "X") << endl;
+    cout << replace_all(S, "b", "X") << '\n';
 
     // 部分文字列の検索（見つからないと string::npos）
     size_t pos = S.find("cd");
-    if (pos != string::npos) cout << "found at " << pos << endl;
+    if (pos != string::npos) cout << "found at " << pos << '\n';
 }
 
 // 補足
