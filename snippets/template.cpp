@@ -9,10 +9,10 @@ using namespace atcoder;
 #define _REP(i, e, s) for (int i = (int)(e) - 1; i >= (int)(s); i--)
 #define ALL(v) (v).begin(), (v).end()
 #define RALL(v) (v).rbegin(), (v).rend()  // sort(RALL(v)) で降順
-#define Yes cout << "Yes" << endl
-#define No cout << "No" << endl
-#define YES cout << "YES" << endl
-#define NO cout << "NO" << endl
+#define Yes cout << "Yes" << '\n'
+#define No cout << "No" << '\n'
+#define YES cout << "YES" << '\n'
+#define NO cout << "NO" << '\n'
 
 using ll = long long;
 using ull = unsigned long long;
@@ -62,5 +62,5 @@ int main() {
     vector<int> A(N);
     rep(i, N) cin >> A[i];
 
-    cout << N << endl;
+    cout << N << '\n';
 }
