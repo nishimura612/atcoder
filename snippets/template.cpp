@@ -50,6 +50,14 @@ bool chmax(T& a, const T& b) {
 }
 
 int main() {
+    // 入出力を速くする（基本的に付けたままにする）
+    //   sync_with_stdio(false): C の stdio との同期をやめる。以降 printf / scanf と混ぜない
+    //   cin.tie(nullptr): cin で読むたびに cout を flush するのをやめる
+    // インタラクティブ問題では cin.tie(nullptr) の行を消し、出力のたびに endl（または flush）を付ける
+    // 改行は endl ではなく '\n' を使う（endl は毎回 flush するので遅い）
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
     // 小数を出力する問題で使う
     // cout << fixed << setprecision(15);
 

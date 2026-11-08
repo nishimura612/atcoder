@@ -22,7 +22,7 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| `template.cpp` | コンテスト用の基本テンプレート。マクロ（`rep` 系、`ALL` / `RALL`、`Yes` / `No` / `YES` / `NO`）、型（`ll`、`P`、`mint`）、定数（`INF`、`LINF`、`MOD`）、4 方向 `dx`/`dy` と 8 方向 `dx8`/`dy8`、`chmin` / `chmax`。AtCoder Library も読み込み済み |
+| `template.cpp` | コンテスト用の基本テンプレート。マクロ（`rep` 系、`ALL` / `RALL`、`Yes` / `No` / `YES` / `NO`）、型（`ll`、`P`、`mint`）、定数（`INF`、`LINF`、`MOD`）、4 方向 `dx`/`dy` と 8 方向 `dx8`/`dy8`、`chmin` / `chmax`、入出力の高速化（`sync_with_stdio(false)` / `cin.tie(nullptr)`。インタラクティブ問題では外す）。AtCoder Library も読み込み済み |
 | `stress_gen.py` | `make stress` 用の入力生成器のひな形 |
 | `bit_full_search.cpp` | bit 全探索、部分マスクの列挙 |
 | `permutation.cpp` | `next_permutation` による順列全探索 |
