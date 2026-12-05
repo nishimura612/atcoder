@@ -43,7 +43,7 @@ make debug F=abc/483/a.cpp     # _GLIBCXX_DEBUG 付きで実行（範囲外ア�
 
 | ファイル | 内容 |
 | --- | --- |
-| [docs/tools.md](docs/tools.md) | make コマンドの詳細（`test` / `stress` / プリコンパイル済みヘッダ）、AtCoder Library、VS Code、oj、Docker |
+| [docs/tools.md](docs/tools.md) | make コマンドの詳細（`test` / `stress`）、AtCoder Library、VS Code、oj、WSL、Docker |
 | [docs/debugger.md](docs/debugger.md) | VS Code のデバッガーと lldb のコマンド |
 | [docs/templates.md](docs/templates.md) | テンプレート、`snippets/` の一覧（AtCoder Library の使い方を含む）、VS Code のスニペット |
 | [docs/cpp-notes.md](docs/cpp-notes.md) | C++ を書くときの注意（オーバーフロー、誤差、メモリなど） |
