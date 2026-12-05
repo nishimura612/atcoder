@@ -11,6 +11,7 @@
 | `make new C=abc483` | `abc/483/a.cpp` 〜 `g.cpp` をテンプレートから作る（`P="a b c d"` で問題を指定、既存は上書きしない） |
 | `make dl C=abc483` | 全問題のサンプルを `abc/483/test/<問題>/` に取得 |
 | `make dl F=abc/483/a.cpp` | 1 問だけ取得 |
+| `make login` | コンテスト中に `make dl` するためのログイン（下の oj を参照） |
 | `make test F=abc/483/a.cpp` | サンプルで判定（`TL=4000` で制限時間を変える） |
 | `make run F=abc/483/a.cpp` | 手で入力して実行 |
 | `make debug F=abc/483/a.cpp` | `-g -D_GLIBCXX_DEBUG` 付きで実行（範囲外アクセスなどで止まる） |
@@ -65,7 +66,8 @@
 ## oj
 
 - `uv tool install --python 3.12 --with setuptools online-judge-tools` で入れる（Python 3.12 以降は `setuptools` が必要）。
-- 提出はブラウザで行う（`oj` からのログインは動かないことが多い）。
+- 提出はブラウザで行う（`oj login` は動かないことが多い）。
+- コンテスト中の問題ページはログインしないと 404 になるので、先に `make login` しておく。ブラウザでログインした状態の Cookie（`REVEL_SESSION`）を貼ると、`~/.config/atcoder/cookie.jar` に保存されて `make dl` が使う。期限が切れたらもう一度実行する。
 
 ## WSL（Ubuntu）
 

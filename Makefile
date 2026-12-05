@@ -12,6 +12,8 @@ FLAGS_debug   := $(FLAGS) -O0 -g -D_GLIBCXX_DEBUG
 TEMPLATE := snippets/template.cpp
 P        ?= a b c d e f g
 TL       ?= 2000
+# make login で作る。ブラウザの REVEL_SESSION を oj に渡すためのもの (リポジトリの外に置く)
+COOKIE   := $(HOME)/.config/atcoder/cookie.jar
 # TL を超えてから打ち切るまでの猶予 (ms)
 TLE_KILL := 3000
 N        ?= 500
@@ -56,7 +58,7 @@ $(PCHROOT)/%/bits/stdc++.h.gch: Makefile $(STAMP)
 # $(call compile,release|debug,ソース.cpp)
 compile = $(CXX) $(FLAGS_$(1)) -I$(PCHROOT)/$(1) -Winvalid-pch "$(2)" -o "$(basename $(2))"
 
-.PHONY: new dl build run test stress debug debug-build clean check-f check-c check-oj
+.PHONY: new dl login build run test stress debug debug-build clean check-f check-c check-oj
 
 check-f:
 	@test -n "$(F)" || { echo "F=<ファイル.cpp> を指定してください (例: make test F=abc/483/a.cpp)"; exit 1; }
@@ -81,8 +83,8 @@ define download
 	if [ -d "$(1)test/$(2)" ]; then \
 		echo "skip   $(1)test/$(2) (既にある)"; \
 	else \
-		oj d "https://atcoder.jp/contests/$(3)/tasks/$(3)_$(2)" -d "$(1)test/$(2)" 2>&1 | grep -E '^\[(SUCCESS|ERROR|FAILURE)\]' | grep -v 'saved to' ; \
-		if [ -d "$(1)test/$(2)" ]; then echo "ok     $(1)test/$(2)"; else echo "failed $(3)_$(2)"; fi; \
+		oj --cookie "$(COOKIE)" d "https://atcoder.jp/contests/$(3)/tasks/$(3)_$(2)" -d "$(1)test/$(2)" 2>&1 | grep -E '^\[(SUCCESS|ERROR|FAILURE)\]' | grep -v 'saved to' ; \
+		if [ -d "$(1)test/$(2)" ]; then echo "ok     $(1)test/$(2)"; else echo "failed $(3)_$(2) (コンテスト中ならログインが必要: make login)"; fi; \
 	fi
 endef
 
@@ -97,6 +99,9 @@ else
 		$(call download,$(CDIR)/,$$p,$(C)); \
 	done
 endif
+
+login:
+	@python3 tools/atcoder_login.py "$(COOKIE)"
 
 build: check-f $(call PCH,release)
 	$(call compile,release,$(F))
