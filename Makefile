@@ -17,7 +17,7 @@
 #   make clean                   実行ファイルや *.dSYM、プリコンパイル済みヘッダを削除
 #
 # bits/stdc++.h はプリコンパイルして .pch/ に置く (初回だけ 2 秒ほどかかる)。
-# コンパイラやオプションが変わると .gch は使われないので、Makefile を変えたら作り直す。
+# Makefile やコンパイラが変わったら自動で作り直す。
 
 # コンパイラ: 見つかった中で一番新しい g++-NN を使う (Mac の Homebrew は g++-16、WSL の Ubuntu は g++-13 など)。
 # なければ g++。make CXX=g++-14 のように指定すればそれを使う。
@@ -34,6 +34,12 @@ DBGFLAGS := -std=gnu++23 -O0 -g -Wall -Wextra -D_GLIBCXX_DEBUG $(ACL)
 PCHROOT := .pch/$(shell $(CXX) -dumpmachine 2>/dev/null)-$(shell $(CXX) -dumpfullversion 2>/dev/null)
 PCH     := $(PCHROOT)/release/bits/stdc++.h.gch
 DBGPCH  := $(PCHROOT)/debug/bits/stdc++.h.gch
+
+# apt / brew の更新ではバージョンが同じでも .gch が使えなくなるので、
+# cc1plus が置き換えられた時刻が変わったら作り直す
+CC1PLUS  := $(shell $(CXX) -print-prog-name=cc1plus 2>/dev/null)
+CC1_TIME := $(shell stat -c %Z "$(CC1PLUS)" 2>/dev/null || stat -f %c "$(CC1PLUS)" 2>/dev/null)
+STAMP    := $(PCHROOT)/compiler-$(CC1_TIME)
 TEMPLATE := snippets/template.cpp
 P        ?= a b c d e f g
 TL       ?= 2000
@@ -97,18 +103,25 @@ else
 	done
 endif
 
+$(STAMP):
+	@mkdir -p $(@D)
+	@rm -f $(PCHROOT)/compiler-*
+	@touch $@
+
 # $(call make-pch,出力先,オプション)
+# stdc++.h は .gch が使えないときの代わり。#include_next で本物を読む
 define make-pch
 	@mkdir -p $(dir $(1))
 	@echo "プリコンパイル済みヘッダを作成: $(1)"
-	@echo '#include <bits/stdc++.h>' > $(1:.gch=)
-	@$(CXX) $(2) -x c++-header $(1:.gch=) -o $(1)
+	@echo '#include_next <bits/stdc++.h>' > $(1:.gch=)
+	@echo '#include <bits/stdc++.h>' > $(dir $(1))../pch.h
+	@$(CXX) $(2) -x c++-header $(dir $(1))../pch.h -o $(1)
 endef
 
-$(PCH): Makefile
+$(PCH): Makefile $(STAMP)
 	$(call make-pch,$@,$(CXXFLAGS))
 
-$(DBGPCH): Makefile
+$(DBGPCH): Makefile $(STAMP)
 	$(call make-pch,$@,$(DBGFLAGS))
 
 build: check-f $(PCH)
