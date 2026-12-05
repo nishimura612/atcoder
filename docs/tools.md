@@ -24,7 +24,7 @@
 
 ### make test
 
-```
+```text
   AC  sample-1      13 ms
   TLE sample-2    1212 ms (制限 1000 ms)
 1 passed, 1 failed (最大 1212 ms)
