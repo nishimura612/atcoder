@@ -1,6 +1,13 @@
 {
   // 標準ヘッダーを開くたびに files.associations へ自動追記されるのを止める
   "C_Cpp.autoAddFileAssociations": false,
+  // 保存時に .clang-format (Google ベース、インデント 4) で整形する。
+  // ユーザー設定に頼ると Mac と WSL で揃わないので、ここで指定する。
+  "[cpp]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools",
+    "editor.formatOnSave": true
+  },
+  "C_Cpp.clang_format_style": "file",
   "files.associations": {
     "*.json": "jsonc",
     "*.jsonnet": "jsonnet",

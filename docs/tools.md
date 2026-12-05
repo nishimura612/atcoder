@@ -19,7 +19,7 @@
 | `make stress F=abc/483/c.cpp` | ランダム入力で愚直解と比べる（下を参照） |
 | `make clean` | 実行ファイル、`*.dSYM`、プリコンパイル済みヘッダを削除 |
 
-- コンパイラは `g++-16`、オプションは `-std=gnu++23 -O2 -Wall -Wextra`。
+- コンパイラは見つかった中で一番新しい `g++-NN`（Mac の Homebrew は `g++-16`、WSL の Ubuntu は `g++-13` など）。なければ `g++`。`make test F=... CXX=g++-14` のように指定もできる。オプションは `-std=gnu++23 -O2 -Wall -Wextra`。
 - `.cpp` 以外のファイルを `F=` に渡すと、その旨を表示して止まる（VS Code で `launch.json` などを開いたまま実行したときなど）。
 
 ### make test
@@ -53,7 +53,7 @@
 - `make build` / `test` / `debug` は `bits/stdc++.h` をプリコンパイルして `.pch/` に置き、ビルドを速くしている（テンプレートで約 2.1 秒 → 約 1.4 秒）。
 - 初回と、Makefile を変えたあとの 1 回だけ、作り直しで 2 秒ほど余計にかかる。
 - 1 つ 180MB 程度（デバッグ用も作ると約 360MB）。`make clean` で消える。
-- 通常用とデバッグ用、コンパイラのターゲット（Mac / Docker）ごとに分けて置いている。
+- 通常用とデバッグ用、コンパイラのターゲットとバージョン（Mac / WSL / Docker）ごとに分けて置いている。
 
 ## AtCoder Library
 
@@ -66,12 +66,13 @@
 
 | 操作 | 内容 |
 | --- | --- |
-| ⌘⇧B | `make build`（開いているファイル） |
+| ⌘⇧B（WSL では Ctrl+Shift+B） | `make build`（開いているファイル） |
 | テストタスクの実行 | `make test`（開いているファイル） |
 | F5 | デバッガーを起動（[デバッガー](debugger.md)） |
 | プレフィックス + Tab | スニペットを展開（[テンプレートとスニペット](templates.md#vs-code-のスニペットvscodecppcode-snippets)） |
 
-- 設定は `.vscode/` にある: `c_cpp_properties.json`（補完・エラー表示）、`settings.json`、`tasks.json`、`launch.json`、`cpp.code-snippets`。
+- 設定は `.vscode/` にある: `c_cpp_properties.json`（補完・エラー表示。OS に合わせて `Mac` / `Linux` の構成が自動で選ばれる）、`settings.json`、`tasks.json`、`launch.json`、`cpp.code-snippets`。
+- `.cpp` は保存時に `.clang-format`（Google ベース、インデント 4）で整形される（`settings.json`）。C/C++ 拡張機能に同梱の clang-format を使うので、別に入れる必要はない。
 - ビルドでできるもの（実行ファイル、`*.dSYM`、`.pch/`、`__pycache__`）は、エクスプローラーと検索に出ないようにしている（`settings.json` の `files.exclude`）。実行ファイルは「隣に同じ名前の `.cpp` があるもの」だけを隠す。
 - エディタ右上の ▷（C/C++ 拡張機能の「C/C++ ファイルの実行」）は使わない。押すと `tasks.json` に `-std` もライブラリのパスもないビルドタスクが自動で追加され、⌘⇧B がそれに置き換わる。
 
@@ -80,6 +81,19 @@
 - ホストに入っている。入れ直すときは `uv tool install --python 3.12 --with setuptools online-judge-tools`。
 - `setuptools` は、Python 3.12 以降で `distutils` がなくなったため必要。
 - 提出はブラウザで行う（`oj` からの AtCoder へのログインは動かないことが多い）。
+
+## WSL（Ubuntu）で使う
+
+Mac と同じリポジトリ・同じ設定で動く（コンパイラと IntelliSense の構成は自動で切り替わる）。最初に次を入れる。
+
+```sh
+sudo apt install build-essential python3   # g++ (24.04 なら g++-13)。新しくしたければ g++-14 も入れられる
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv tool install --python 3.12 --with setuptools online-judge-tools   # oj
+```
+
+- VS Code は WSL に接続した状態で、拡張機能 C/C++ と CodeLLDB（`vadimcn.vscode-lldb`）を WSL 側にインストールする。
+- g++-13 は C++23 の一部（`std::print` など）に対応していない。新しい GCC で確かめたいときは Docker（GCC 16）を使う。
 
 ## Docker
 

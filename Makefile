@@ -19,15 +19,19 @@
 # bits/stdc++.h はプリコンパイルして .pch/ に置く (初回だけ 2 秒ほどかかる)。
 # コンパイラやオプションが変わると .gch は使われないので、Makefile を変えたら作り直す。
 
-CXX      := g++-16
+# コンパイラ: 見つかった中で一番新しい g++-NN を使う (Mac の Homebrew は g++-16、WSL の Ubuntu は g++-13 など)。
+# なければ g++。make CXX=g++-14 のように指定すればそれを使う。
+ifeq ($(origin CXX),default)
+CXX := $(firstword $(foreach v,16 15 14 13 12 11,$(shell command -v g++-$(v) 2>/dev/null)) g++)
+endif
 # lib/atcoder に AtCoder Library (v1.5.1) を置いている → #include <atcoder/all> が使える
 ACL      := -I$(CURDIR)/lib
 CXXFLAGS := -std=gnu++23 -O2 -Wall -Wextra $(ACL)
 DBGFLAGS := -std=gnu++23 -O0 -g -Wall -Wextra -D_GLIBCXX_DEBUG $(ACL)
 
 # プリコンパイル済みヘッダ。オプションが同じでないと使えないので通常用とデバッグ用を分ける。
-# Docker 内の g++ と混ざらないよう、ターゲット名 (aarch64-apple-darwin... など) で分ける。
-PCHROOT := .pch/$(shell $(CXX) -dumpmachine 2>/dev/null)
+# Mac / WSL / Docker の g++ と混ざらないよう、ターゲット名 (aarch64-apple-darwin... など) とバージョンで分ける。
+PCHROOT := .pch/$(shell $(CXX) -dumpmachine 2>/dev/null)-$(shell $(CXX) -dumpfullversion 2>/dev/null)
 PCH     := $(PCHROOT)/release/bits/stdc++.h.gch
 DBGPCH  := $(PCHROOT)/debug/bits/stdc++.h.gch
 TEMPLATE := snippets/template.cpp

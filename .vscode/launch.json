@@ -1,6 +1,7 @@
 {
   // 解答の .cpp を開いた状態で F5 (実行とデバッグ) で起動する。
   // 拡張機能 CodeLLDB (vadimcn.vscode-lldb) を使う。Apple Silicon の Mac では gdb が動かないので lldb。
+  // CodeLLDB は lldb を同梱しているので、WSL でも拡張機能を入れればそのまま動く (lldb のインストールは不要)。
   // 起動前に make debug-build で -g と _GLIBCXX_DEBUG 付きでコンパイルする。
   "version": "0.2.0",
   "configurations": [
